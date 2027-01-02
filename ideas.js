@@ -160,6 +160,7 @@ const LIMITS = {
   glaze: ["Use two glazes and their overlap.", "Write down every step so you can repeat it.", "Leave one edge bare.", "Try the same design thick and thin."],
   glass: ["Use no more than three colours.", "Leave some of it clear.", "Plan how light will pass through it.", "Sketch it at full size first."],
   thread: ["Use only yarn, thread or cloth you already own.", "Keep to three colours.", "Hide a small initial in it.", "Make it for a specific person.", "Change the pattern once, halfway."],
+  cloth: ["Use two dyes and whatever they make together.", "Leave part of the cloth undyed.", "Test it on a scrap first.", "Keep notes so you can repeat the best part."],
   dye: ["Keep a labelled sample of every result.", "Leave part of the cloth undyed.", "Use only plants you can identify.", "Dip one end twice as long as the other."],
   fold: ["Use paper you were about to recycle.", "Make the smallest version you can manage.", "Use no glue.", "Give it away folded flat, with instructions."],
   paper: ["Use only paper you already have.", "Keep to two colours.", "Make it small enough to post.", "Hide something for the reader to find."],
@@ -243,6 +244,12 @@ const LIMITS = {
   foley: ["Keep it under ten seconds.", "Do it with your eyes shut first.", "Use one vegetable.", "Play it to a friend and see if they can name it."],
   play: ["Use only five notes.", "Leave more silence than sound.", "Record the third attempt, whatever happens.", "Play it as quietly as you can."],
   beatbox: ["Use only three sounds.", "Keep it at one steady tempo.", "Add one breath as part of the rhythm.", "Record it in a tiled room."],
+  fine: ["Keep it smaller than your hand.", "Leave part of it completely plain.", "Draw it at full size first.", "Make a quick practice piece first.", "Repeat one simple shape."],
+  heritage: ["Ask someone who already does it for one piece of advice.", "Photograph every stage.", "Keep notes so you can do it better next time.", "Keep your first attempt, however wonky."],
+  cook: ["Use no more than eight ingredients.", "Write down what you’d change next time.", "Make enough to share.", "Spend next to nothing."],
+  digital: ["Finish a rough version today.", "Use two colours.", "Show it to one person before you polish it.", "Take away one thing you were sure about."],
+  wear: ["Use something you already own as the starting point.", "Make it comfortable enough for a whole evening.", "Choose one feature to exaggerate.", "Keep to two colours."],
+  sing: ["Practise it very slowly first.", "Record the third attempt, whatever happens.", "Learn it by watching or listening, not reading.", "Share it with one person."],
   dj: ["Include one song nobody will expect.", "Stay within ten beats per minute.", "End quieter than you began.", "Use only music you owned before this year."]
 };
 

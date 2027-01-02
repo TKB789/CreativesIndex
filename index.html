@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Creatives’ Index</title>
-<meta name="description" content="Creative prompts that suit the craft. 171 crafts, each with its own projects, themes and limits.">
+<meta name="description" content="Creative prompts that suit the craft. 314 crafts, each with its own projects, themes and limits.">
 <meta name="theme-color" content="#7b2436">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237b2436'/%3E%3Cpath d='M16 5c9 5 9 17 0 22C7 22 7 10 16 5ZM5 16c5-9 17-9 22 0-5 9-17 9-22 0Z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -18,7 +18,8 @@
     <h1>The Creatives’ Index</h1>
     <nav aria-label="Page">
       <a href="#saved">Saved <span id="savedCount"></span></a>
-      <a href="#index">All crafts</a>
+      <a href="#progress">Tried <span id="triedCount"></span></a>
+      <a href="#index">Crafts</a>
     </nav>
   </header>
 
@@ -35,6 +36,7 @@
       <button class="save" id="save" aria-pressed="false">Save</button>
     </div>
     <div class="more">
+      <button id="tried" aria-pressed="false">Mark as tried</button>
       <button id="sameCraft">Same craft again</button>
       <button id="copy">Copy</button>
       <button id="back" disabled>Go back</button>
@@ -44,6 +46,7 @@
       <label>Ideas from <select id="group" aria-label="Area of craft"></select></label>
       <label>using <select id="level" aria-label="Materials"></select></label>
       <label>taking <select id="time" aria-label="Time"></select></label>
+      <label><select id="status" aria-label="Tried or not"></select></label>
     </form>
   </main>
 </div>
@@ -52,6 +55,7 @@
   <div>
     <h2 id="aboutName"></h2>
     <p id="aboutDesc"></p>
+    <p class="needs" id="aboutNeeds"></p>
     <p class="care" id="aboutCare"></p>
     <p><a id="aboutTutorials" target="_blank" rel="noopener">Find beginner tutorials on YouTube</a></p>
   </div>
@@ -60,6 +64,30 @@
     <ul id="aboutExamples"></ul>
   </div>
   <blockquote id="aboutHaiku"></blockquote>
+</section>
+
+<section class="progress wrap" id="progress" aria-labelledby="progressTitle">
+  <div class="heading">
+    <h2 id="progressTitle"></h2>
+    <button class="quiet" id="suggest">Suggest something I haven’t tried</button>
+  </div>
+  <p class="empty" id="progressText"></p>
+  <canvas class="quilt" id="quilt" aria-hidden="true"></canvas>
+  <div class="recent" id="recent">
+    <h3>Recently tried</h3>
+    <ul id="recentList"></ul>
+  </div>
+  <div class="backup">
+    <p class="empty">Your progress and saved ideas are kept only in this browser, and some browsers clear them after a while. Keep a backup somewhere safe, such as your notes app. You can also use it to move to another device.</p>
+    <button class="quiet" id="backup">Copy backup</button>
+    <button class="quiet" id="restoreOpen" aria-expanded="false" aria-controls="restoreForm">Restore a backup</button>
+    <form id="restoreForm" hidden>
+      <label for="restoreText">Paste your backup here</label>
+      <textarea id="restoreText" rows="4" spellcheck="false" autocomplete="off"></textarea>
+      <button class="solid">Restore</button>
+      <p id="restoreError" role="alert"></p>
+    </form>
+  </div>
 </section>
 
 <section class="saved wrap" id="saved" aria-labelledby="savedTitle">
@@ -77,7 +105,12 @@
     <h2 id="indexTitle">All crafts</h2>
     <input type="search" id="search" placeholder="Search crafts" aria-label="Search crafts" autocomplete="off">
   </div>
-  <p class="empty" id="searchEmpty" hidden>No craft matches that. Try a material, such as wool or clay.</p>
+  <form class="filters plain" id="indexFilters">
+    <label>Needing <select id="indexLevel" aria-label="Materials"></select></label>
+    <label>taking <select id="indexTime" aria-label="Time"></select></label>
+    <label><select id="indexStatus" aria-label="Tried or not"></select></label>
+  </form>
+  <p class="empty" id="searchEmpty" hidden>No craft matches that. Try another word, such as wool or clay, or loosen the filters.</p>
   <div id="groups"></div>
 </section>
 

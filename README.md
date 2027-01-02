@@ -4,7 +4,7 @@ Creative prompts that suit the craft. It's a plain website with no build step: o
 
 | File | What it holds |
 | --- | --- |
-| `crafts.js` | The 171 crafts, each with its own projects |
+| `crafts.js` | The 314 crafts, each with its own projects |
 | `ideas.js` | Themes, moods and limits, and the code that combines them |
 | `art.js` | The artwork: one painter and palette for each craft area |
 | `app.js` | The page: filters, saving, search |
